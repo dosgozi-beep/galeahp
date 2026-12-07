@@ -1,0 +1,303 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>ガレアの書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@500;700;800&family=Archivo:wght@500;600;700&display=swap">
+<style>
+/* layout: 一冊の本をめくるように — 表紙 → はじめに → 目次 → 章ごとの抜粋 → 最後の章 → 奥付 */
+:root{
+  --bg:#f7f2e8; --paper:#fffdf8; --ink:#1d2428; --soft:#5d676b; --line:#e2d9c8;
+  --teal:#0097af; --teal-deep:#006f82; --gold:#a8873f; --night:#13262b;
+  --sans:"Zen Kaku Gothic New",system-ui,sans-serif; --serif:"Shippori Mincho",serif; --en:"Archivo",sans-serif;
+  --gut:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141a1c; --paper:#1d2427; --ink:#eef2f1; --soft:#a8b3b5; --line:#33403f;
+  --teal:#3cc3d9; --teal-deep:#7fd8e6; --gold:#d2b26a; --night:#0c1517; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141a1c; --paper:#1d2427; --ink:#eef2f1; --soft:#a8b3b5; --line:#33403f;
+  --teal:#3cc3d9; --teal-deep:#7fd8e6; --gold:#d2b26a; --night:#0c1517; color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.95;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--gut)}
+.eyebrow{font:600 11.5px/1 var(--en);letter-spacing:.34em;color:var(--teal-deep);text-transform:uppercase}
+
+/* hero */
+.hero{background:var(--night);color:#eef2f1;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 25% 40%,rgba(60,195,217,.18),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:64px;align-items:center;padding-top:72px;padding-bottom:80px}
+.book{perspective:1400px;justify-self:center;width:100%;max-width:340px}
+.book-in{position:relative;aspect-ratio:2/3;transform:rotateY(-14deg);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.book:hover .book-in{transform:rotateY(-4deg)}
+.book-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:2px 6px 6px 2px;box-shadow:24px 30px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.06)}
+.book-in::after{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.08) 60%,transparent);border-radius:2px 0 0 2px}
+.hero .eyebrow{color:#7fd8e6}
+.hero h1{font:800 clamp(44px,8vw,76px)/1.1 var(--serif);letter-spacing:.06em;margin:18px 0 6px}
+.hero .sub{font:500 clamp(17px,2.4vw,21px)/1.6 var(--serif);color:#d2b26a;letter-spacing:.12em}
+.hero .lead{margin:26px 0 30px;color:#c6d0d2;font-size:15px;max-width:30em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:#a8b3b5;margin-bottom:30px}
+.meta b{color:#eef2f1;font-weight:700;margin-left:6px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;background:#eef2f1;color:#13262b;text-decoration:none;font-weight:700;font-size:14.5px;letter-spacing:.05em;transition:background .25s,color .25s}
+.btn:hover{background:#3cc3d9}
+.btn.off{background:transparent;color:#a8b3b5;border:1px dashed #4d5f63;cursor:default}
+.btn.ghost{background:transparent;color:#eef2f1;border:1px solid #4d5f63}
+.btn.ghost:hover{border-color:#3cc3d9;color:#7fd8e6;background:transparent}
+.note{font-size:12.5px;color:#8f9ca0;width:100%}
+
+/* intro */
+.intro{padding-top:96px;padding-bottom:40px;text-align:center}
+.intro blockquote{font:700 clamp(21px,3.4vw,30px)/1.9 var(--serif);letter-spacing:.06em;margin:22px auto 22px}
+.intro blockquote em{font-style:normal;color:var(--teal-deep)}
+.intro p{color:var(--soft);font-size:14.5px}
+
+/* toc */
+.toc{padding-top:64px;padding-bottom:40px}
+.sec-h{display:flex;align-items:baseline;gap:18px;margin-bottom:28px;flex-wrap:wrap}
+.sec-h h2{font:800 clamp(24px,3.6vw,32px)/1.3 var(--serif);letter-spacing:.06em}
+.toc ol{list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 28px}
+.toc li a{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:14px 0;text-decoration:none;border-bottom:1px dotted var(--line)}
+.toc li:last-child a{border-bottom:0}
+.toc li a:hover .t{color:var(--teal-deep)}
+.toc .n{font:700 14px var(--en);color:var(--teal-deep)}
+.toc .t{font:700 16px/1.5 var(--serif);transition:color .2s}
+.toc .t small{display:block;font:400 12.5px/1.6 var(--sans);color:var(--soft);margin-top:2px}
+.toc .p{font:500 13px var(--en);color:var(--soft);font-variant-numeric:tabular-nums}
+
+/* chapters */
+.ch{padding:72px 0;border-top:1px solid var(--line)}
+.ch-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.ch.flip .ch-grid > .txt{order:2}
+.ch-num{font:700 13px/1 var(--en);letter-spacing:.24em;color:var(--teal-deep)}
+.ch h3{font:800 clamp(22px,3.2vw,29px)/1.45 var(--serif);letter-spacing:.05em;margin:12px 0 20px}
+.ch p{margin-bottom:14px}
+.pull{font:700 17px/1.9 var(--serif);border-left:3px solid var(--teal);padding:4px 0 4px 18px;margin:20px 0}
+.fig{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;box-shadow:0 18px 40px -24px rgba(20,40,45,.35)}
+.fig figcaption{font-size:12px;color:#6a7376;margin-top:8px;text-align:right}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;list-style:none}
+.tags li{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.wide .ch-grid{grid-template-columns:1fr}
+.wide .txt{max-width:640px}
+.verse{font:700 16px/2.2 var(--serif);color:var(--soft);margin:16px 0}
+
+.join{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+.jbtn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:14px;transition:background .25s}
+.jbtn:hover{background:var(--teal-deep)}
+
+/* last */
+.last{background:var(--night);color:#eef2f1;padding:96px 0;text-align:center}
+.last .eyebrow{color:#7fd8e6}
+.last h3{font:800 clamp(24px,3.6vw,32px)/1.4 var(--serif);margin:14px 0 28px;letter-spacing:.06em}
+.last p{font:500 16px/2.2 var(--serif);color:#c6d0d2}
+.last .aside{color:#d2b26a;margin:14px 0}
+.last .fin{font:700 clamp(18px,2.6vw,22px)/1.9 var(--serif);color:#fff;margin-top:26px}
+.last .cta{justify-content:center;margin-top:36px}
+
+/* colophon */
+.colo{padding-top:72px;padding-bottom:56px}
+.colo-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:center;max-width:720px;margin:0 auto}
+.colo-grid img{border-radius:2px 6px 6px 2px;box-shadow:12px 16px 30px -10px rgba(0,0,0,.4)}
+.colo h4{font:800 22px var(--serif);letter-spacing:.1em;padding-bottom:10px;border-bottom:1px solid var(--ink);margin-bottom:14px}
+.colo dl{display:grid;grid-template-columns:5em 1fr;gap:6px 12px;font-size:14px}
+.colo dt{color:var(--soft)}
+.foot{padding:28px 0 calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:12.5px;color:var(--soft);border-top:1px solid var(--line)}
+.foot a{text-decoration:none;margin:0 10px}.foot a:hover{color:var(--teal-deep)}
+
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:48px;padding-bottom:60px;text-align:center}
+  .book{max-width:230px}
+  .meta,.cta{justify-content:center}
+  .hero .lead{margin-left:auto;margin-right:auto}
+  .ch-grid{grid-template-columns:1fr;gap:28px}
+  .ch.flip .ch-grid > .txt{order:0}
+  .toc ol{padding:4px 18px}
+  .colo-grid{grid-template-columns:1fr;justify-items:center;text-align:left}
+  .colo-grid img{width:160px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.book-in{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="book"><div class="book-in"><img src="cover.jpg" alt="ガレアの書の表紙。古文書風の装飾に囲まれたGALYEAのエンブレム" width="900" height="1350"></div></div>
+    <div>
+      <p class="eyebrow">The Book of GALYEA</p>
+      <h1>ガレアの書</h1>
+      <p class="sub">地域活動の現在と未来</p>
+      <p class="lead">GALYEA（ガレア）に集まった人たちの「やりたいこと」を実現させたい。群馬先進研究所の始まりから、8つの活動、これからの構想、そして足りないものまで、包み隠さず綴った一冊です。</p>
+      <div class="meta"><span>著者<b>Gozi</b></span><span>発行<b>GALYEA／群馬先進研究所</b></span><span>発行日<b>2026年12月1日</b></span></div>
+      <div class="cta">
+        <a class="btn" id="kindle" href="#" target="_blank" rel="noopener">Amazonで見る ↗</a>
+        <a class="btn ghost" href="#toc">目次を見る</a>
+        <p class="note" id="kindle-note" hidden>Kindle版は現在準備中です。公開まで少しお待ちください。</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="intro wrap">
+    <p class="eyebrow">Preface</p>
+    <blockquote>GALYEAに集まった人たちの<br><em>「やりたいこと」</em>を実現させたい、<br>そんな想いでこの本を書きました。</blockquote>
+    <p>序盤でガレアとは何か、なぜ始まったのか、今の現状を。<br>中盤からは、これからやろうとしていることと、一緒にやりたいことを。</p>
+  </section>
+
+  <section class="toc wrap" id="toc">
+    <div class="sec-h"><p class="eyebrow">Contents</p><h2>目次</h2></div>
+    <ol>
+      <li><a href="#c1"><span class="n">01</span><span class="t">ガレアを始めた理由<small>母の死と、救われた命の使い道</small></span><span class="p">6</span></a></li>
+      <li><a href="#c1"><span class="n">02</span><span class="t">ガレアを続けられている理由<small>関わってくれた人たちへのお礼</small></span><span class="p">8</span></a></li>
+      <li><a href="#c3"><span class="n">03</span><span class="t">ガレアの名前の由来<small>Gunma Advance Laboratory を反時計回りに</small></span><span class="p">9</span></a></li>
+      <li><a href="#c3"><span class="n">04</span><span class="t">ガレアとは何か<small>空き家・前橋・AI時代の人、3つの可能性</small></span><span class="p">10</span></a></li>
+      <li><a href="#c5"><span class="n">05</span><span class="t">現在の取り組み<small>1つの対話から生まれた8つの活動</small></span><span class="p">14</span></a></li>
+      <li><a href="#c6"><span class="n">06</span><span class="t">これからの取り組み<small>8つの活動 × 次の一手</small></span><span class="p">21</span></a></li>
+      <li><a href="#c7"><span class="n">07</span><span class="t">ガレアの可能性<small>変わる時代と、変わらない場所</small></span><span class="p">28</span></a></li>
+      <li><a href="#c8"><span class="n">08</span><span class="t">ガレアの弱点<small>足りない4つのピース</small></span><span class="p">31</span></a></li>
+      <li><a href="#last"><span class="n">終</span><span class="t">最後の章 あなたとガレア<small>一緒に実験しましょう</small></span><span class="p">35</span></a></li>
+    </ol>
+  </section>
+
+  <section class="ch" id="c1">
+    <div class="wrap ch-grid">
+      <div class="txt">
+        <p class="ch-num">CHAPTER 01–02</p>
+        <h3>救われた命を、<br>人のために使いたい</h3>
+        <p>ガレアを始めた根底には、母の死がありました。その数か月後、今度は自分が命の危機に陥り、「もし助かったら」と願ったこと。東京から群馬に移住して、最初に向き合ったのが空き家の課題でした。</p>
+        <p class="pull">ガレアは母が残してくれた<br>遺産かもしれません。</p>
+        <p>そして、一人では続けられなかったガレアが今も続いている理由も、この章で綴っています。</p>
+      </div>
+      <figure class="fig"><img src="story.jpg" alt="母の写真から前橋の街並み、そしてガレア前橋へと続く水彩のイラスト" width="1398" height="559" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="ch flip" id="c3">
+    <div class="wrap ch-grid">
+      <div class="txt">
+        <p class="ch-num">CHAPTER 03–04</p>
+        <h3>群馬で、先進的な<br>研究をする場所</h3>
+        <p>GALYEAという名前は、Gunma Advance Laboratory（群馬先進研究所）の頭文字を反時計回りに読んで生まれました。研究テーマは3つです。</p>
+        <ul class="tags"><li>空き家の可能性</li><li>地域（特に前橋）の可能性</li><li>AI時代における人の可能性</li></ul>
+        <p style="margin-top:18px">前橋駅から徒歩8分、築50年の空き家を改修した「ガレア前橋」。けやき通りから県庁32階のNETSUGENまで、前橋の街を歩くように案内します。</p>
+        <p class="pull">なんだか、<br>おばあちゃんの家みたいだ。</p>
+      </div>
+      <figure class="fig"><img src="research.jpg" alt="ガレアの3つの研究：空き家の可能性、地域の可能性、AI時代における人の可能性" width="1247" height="576" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="ch" id="c5">
+    <div class="wrap ch-grid">
+      <div class="txt">
+        <p class="ch-num">CHAPTER 05</p>
+        <h3>1つの対話、<br>1つのアイデアから</h3>
+        <p>地域コミュニティ、空き家活用、地域掲示板ガレッター、オンラインショップ、ZINE出版、謎解き「マエバシダイブ」、podcast「マエバシアンダーグラウンド」、そして群馬先進研究所。</p>
+        <p>8つの活動はすべて、ガレアに関わってくれた誰かの一言から生まれました。読みながら「私は○○がやってみたい」と考えを膨らませてもらえたら幸いです。</p>
+        <p class="pull">一人でやるのは大変だから一緒にやる、<br>それがガレアです。</p>
+      </div>
+      <figure class="fig"><img src="activities.jpg" alt="ガレアの8つの活動を表した図" width="1204" height="1004" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="ch flip" id="c6">
+    <div class="wrap ch-grid">
+      <div class="txt">
+        <p class="ch-num">CHAPTER 06</p>
+        <h3>これからの<br>8つの掛け合わせ</h3>
+        <p>空き家×防災、掲示板×多世代交流、ショップ×キャラクター×物語、謎解き×地元企業、podcast×人間らしさ、研究所×地域課題——。今の活動に、もう一つ何かを掛け合わせた次の構想です。</p>
+        <p>ガレア鳥やテテン、ダビデくんが生まれた経緯や、「マエバシダイブ シーズン2」の話もここに。</p>
+      </div>
+      <figure class="fig"><img src="future.jpg" alt="これからの8つの掛け合わせを示した図" width="1411" height="947" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="ch" id="c7">
+    <div class="wrap ch-grid">
+      <div class="txt">
+        <p class="ch-num">CHAPTER 07</p>
+        <h3>変わる時代と、<br>変わらない場所</h3>
+        <p>2024年9月に始まり、2年で8つの柱ができました。AIの進化、人手不足、SNS疲れ。2028年を見据えたとき、変わってはいけないものは何か。</p>
+        <p class="verse">前に進む。<br>後ろに下がる。<br>立ち止まる。</p>
+        <p class="pull">ガレアはみんなの実家であり、<br>疲れた人が回復できる居場所です。</p>
+      </div>
+      <figure class="fig"><img src="jikka.jpg" alt="変わる時代の中心にある、みんなの実家としてのガレア前橋" width="1177" height="806" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="ch flip" id="c8">
+    <div class="wrap ch-grid">
+      <div class="txt">
+        <p class="ch-num">CHAPTER 08</p>
+        <h3>足りない4つのピース</h3>
+        <p>可能性があふれる一方で、ガレアには足りないものがあります。この章では弱点を包み隠さず共有し、それぞれを一緒に埋めてくれる人を募集しています。</p>
+        <ul class="tags"><li>① 空間演出</li><li>② イベント企画</li><li>③ 地元企業とのつながり</li><li>④ マーケティング</li></ul>
+        <p style="margin-top:18px">実績がなくても大丈夫。ガレアは挑戦したい人の居場所なので、初めて挑戦する人をむしろ求めています。</p>
+        <div class="join"><a class="jbtn" href="../#idea">やってみたいことを相談する ↗</a></div>
+      </div>
+      <figure class="fig"><img src="wanted.jpg" alt="ガレアに足りない4つのピース：空間演出、イベント企画、地元企業、マーケティング" width="1215" height="873" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="last" id="last">
+    <div class="wrap">
+      <p class="eyebrow">Final Chapter</p>
+      <h3>あなたとガレア</h3>
+      <p>ガレアでは短所より長所を見ます。<br>短所は互いに支え合い、長所を伸ばしていく。</p>
+      <p class="aside">「提供します」よりも「一緒に作りましょう」のほうが楽しそうです。</p>
+      <p>何事も実験してみないと始まりません。</p>
+      <p class="fin">群馬先進研究所、ガレアは<br>あなたと実験できる日を楽しみにしています。</p>
+      <div class="cta">
+        <a class="btn" id="kindle2" href="#" target="_blank" rel="noopener">Amazonで見る ↗</a>
+        <a class="btn ghost" href="../">GALYEAのHPへ ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="colo wrap">
+    <div class="colo-grid">
+      <img src="back.jpg" alt="ガレアの書の裏表紙。ガレア鳥が描かれている" width="900" height="1350" loading="lazy">
+      <div>
+        <h4>ガレアの書</h4>
+        <dl>
+          <dt>副題</dt><dd>地域活動の現在と未来</dd>
+          <dt>発行日</dt><dd>2026年12月1日 初版発行</dd>
+          <dt>著者</dt><dd>Gozi</dd>
+          <dt>発行</dt><dd>GALYEA（ガレア）／群馬先進研究所</dd>
+          <dt>判型</dt><dd>電子書籍（Kindle）</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="../">GALYEA HP</a>
+  <a href="../goods/">グッズ</a>
+  <p style="margin-top:8px">© GALYEA／群馬先進研究所</p>
+</footer>
+
+<script>
+(function(){
+  var KINDLE_URL='https://www.amazon.co.jp/dp/B0HP8HT8SS'; /* Kindleの商品ページURLを入れる */
+  ['kindle','kindle2'].forEach(function(id){
+    var a=document.getElementById(id);
+    if(KINDLE_URL){a.href=KINDLE_URL}
+    else{a.classList.add('off');a.textContent='Kindle版 準備中';a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
+  });
+  if(!KINDLE_URL){document.getElementById('kindle-note').hidden=false}
+})();
+</script>
+</body>
+</html>
+
+</body></html>

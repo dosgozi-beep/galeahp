@@ -1,0 +1,893 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ガレアの書</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="群馬・前橋の地域コミュニティ GALYEA（ガレア）の立ち上がりから現在、そして未来を綴った一冊。Webでそのまま読めます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Old+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+/* Layout: 表紙の紺と金を受け継いだ「読書室」。トップは表紙と目次、各章は1画面1章・34字前後の行長で読む。縦書きにも切り替えられる。 */
+:root{
+  --paper:#f6f6f2; --surface:#ffffff; --ink:#1f2433; --muted:#5f6475; --rule:#dcdbd3;
+  --navy:#1c2846; --navy-ink:#eae4d2; --gold:#9a7630; --gold-soft:#e9dfc6;
+  --f-text:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --f-num:"Zen Old Mincho","Shippori Mincho","Hiragino Mincho ProN",serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  --fs:17px; --lh:2.05; --measure:34em; --bar:56px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#12172a; --surface:#192039; --ink:#e7e4da; --muted:#a3a6b5; --rule:#2c3452;
+  --navy:#0d1224; --navy-ink:#eae4d2; --gold:#d6b56d; --gold-soft:#2f2d2a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#12172a; --surface:#192039; --ink:#e7e4da; --muted:#a3a6b5; --rule:#2c3452;
+  --navy:#0d1224; --navy-ink:#eae4d2; --gold:#d6b56d; --gold-soft:#2f2d2a; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-text);font-size:16px;line-height:1.8;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"palt" 0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1080px;margin:0 auto}
+
+/* ---------- トップ ---------- */
+.hero{background:var(--navy);color:var(--navy-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.hero .inner{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,72px);align-items:center;padding-block:clamp(40px,8vw,88px)}
+.cover{margin:0;position:relative;max-width:100%}
+.cover img{display:block;width:100%;height:auto;aspect-ratio:2/3;border-radius:2px 4px 4px 2px;
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,-6px 0 0 -2px rgba(0,0,0,.25),0 24px 48px -18px rgba(0,0,0,.65)}
+.hero-copy{min-width:0;display:flex;flex-direction:column;gap:18px}
+.pub{font-family:var(--f-ui);font-size:12.5px;letter-spacing:.18em;color:#c9b27c;margin:0}
+.hero h1{font-weight:500;font-size:clamp(40px,7vw,68px);line-height:1.15;letter-spacing:.12em;margin:0}
+.sub{font-size:clamp(16px,2.2vw,20px);letter-spacing:.18em;margin:0;color:#d9d3c2}
+.author{font-family:var(--f-num);font-size:18px;letter-spacing:.16em;margin:0}
+.epi{margin:10px 0 0;padding:18px 0 0;border-top:1px solid rgba(234,228,210,.22);font-size:15.5px;line-height:2;color:#d9d3c2;max-width:30em;text-wrap:pretty}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--f-ui);font-size:14.5px;letter-spacing:.08em;text-decoration:none;
+  padding:12px 22px;border-radius:999px;border:1px solid rgba(234,228,210,.4);cursor:pointer;background:transparent}
+.btn.primary{background:#d9bc78;color:#1c2846;border-color:#d9bc78;font-weight:500}
+.btn:hover{border-color:#d9bc78}
+.btn.primary:hover{background:#e6cb8c}
+
+.section{padding-block:clamp(48px,7vw,84px)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:8px}
+.sec-head h2{font-weight:500;font-size:22px;letter-spacing:.3em;margin:0}
+.sec-head p{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin:0;letter-spacing:.04em}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.about h3{font-family:var(--f-ui);font-weight:500;font-size:13px;letter-spacing:.16em;color:var(--gold);margin:0 0 10px}
+.about p{margin:0 0 1em;font-size:16px;line-height:2;text-wrap:pretty}
+.about ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.about li{padding-left:1.2em;position:relative;line-height:1.85}
+.about li::before{content:"";position:absolute;left:.2em;top:.85em;width:.45em;height:1px;background:var(--gold)}
+
+.toc{list-style:none;margin:0;padding:0}
+.toc li{border-bottom:1px solid var(--rule)}
+.toc a{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 4px;text-decoration:none}
+.toc a:hover .t{color:var(--gold)}
+.toc .l{font-family:var(--f-ui);font-size:12.5px;letter-spacing:.12em;color:var(--muted)}
+.toc .t{font-size:19px;font-weight:500;letter-spacing:.06em;transition:color .15s}
+.toc .s{display:block;font-family:var(--f-ui);font-size:12.5px;color:var(--muted);font-weight:400;letter-spacing:.02em;margin-top:4px;line-height:1.7}
+.toc .m{font-family:var(--f-ui);font-size:12.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.colophon{border-top:1px solid var(--rule);padding-block:40px 56px;font-family:var(--f-ui);font-size:13px;color:var(--muted)}
+.colophon .inner{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+.colophon dl{display:grid;grid-template-columns:auto auto;gap:4px 18px;margin:0}
+.colophon dt{letter-spacing:.2em}.colophon dd{margin:0;color:var(--ink)}
+
+/* ---------- 読書画面 ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);
+  backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--rule)}
+.bar .inner{height:var(--bar);display:flex;align-items:center;gap:12px}
+.bar .home{font-weight:500;letter-spacing:.14em;text-decoration:none;font-size:16px;white-space:nowrap}
+.bar .where{flex:1;min-width:0;font-family:var(--f-ui);font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);
+  font-family:var(--f-ui);font-size:13px;cursor:pointer;white-space:nowrap}
+.icon-btn:hover{border-color:var(--gold)}
+.icon-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--gold);width:0;transition:width .1s linear}
+
+.panel{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(var(--bar) + 8px);width:min(320px,calc(100vw - 32px));
+  background:var(--surface);border:1px solid var(--rule);border-radius:10px;box-shadow:0 18px 40px -20px rgba(0,0,0,.35);padding:16px;
+  font-family:var(--f-ui);font-size:13.5px;display:grid;gap:14px}
+.panel .row{display:grid;gap:8px}
+.panel .lab{color:var(--muted);letter-spacing:.1em;font-size:12px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:9px 6px;cursor:pointer;font-size:13.5px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink)}
+
+.drawer{position:fixed;inset:0;z-index:40;display:flex;justify-content:flex-end;background:rgba(10,14,28,.45)}
+.drawer nav{width:min(380px,100%);height:100%;overflow-y:auto;background:var(--surface);
+  padding:calc(20px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 22px}
+.drawer h2{font-weight:500;font-size:18px;letter-spacing:.3em;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.drawer ol{list-style:none;margin:0;padding:0}
+.drawer li a{display:block;padding:12px 4px;border-bottom:1px solid var(--rule);text-decoration:none;font-size:16px;line-height:1.6}
+.drawer li a small{display:block;font-family:var(--f-ui);font-size:11.5px;letter-spacing:.12em;color:var(--muted)}
+.drawer li a[aria-current="page"]{color:var(--gold)}
+.drawer li ol a{padding:7px 4px 7px 14px;font-size:14px;border-bottom:0;color:var(--muted)}
+
+.reader{padding-block:clamp(36px,6vw,72px) 24px}
+.chap{max-width:var(--measure);margin:0 auto;font-size:var(--fs);line-height:var(--lh)}
+.chap-head{margin:0 0 3.2em;display:grid;gap:.4em}
+.chap-head .lab{font-family:var(--f-ui);font-size:12.5px;letter-spacing:.22em;color:var(--gold)}
+.chap-head .num{font-family:var(--f-num);font-size:3.4em;line-height:1;color:var(--gold);font-weight:400}
+.chap-head h1{font-weight:500;font-size:1.7em;line-height:1.5;letter-spacing:.1em;margin:0;text-wrap:balance}
+.chap-head .meta{font-family:var(--f-ui);font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+.chap p{margin:0 0 .5em;text-indent:1em;text-wrap:pretty;line-break:strict}
+.chap strong{font-weight:600}
+.chap .gap{height:1em}
+.chap ul{margin:.4em 0 1em;padding:0;list-style:none}
+.chap li{padding-left:1em;text-indent:-1em}
+.chap li::before{content:"・"}
+.chap li p{text-indent:0;display:inline;margin:0}
+.chap section.level2{margin-top:3.4em}
+.chap h2{font-weight:500;font-size:1.22em;letter-spacing:.08em;line-height:1.6;margin:0 0 1.4em;display:flex;gap:.8em;align-items:center}
+.chap h2::after{content:"";flex:1;height:1px;background:var(--rule)}
+.chap .fig{margin:2.4em -6vw;max-width:none}
+.chap .fig a{display:block;border-radius:6px;overflow:hidden;border:1px solid var(--rule);background:var(--surface)}
+.chap .fig img{display:block;width:100%;height:auto}
+.chap .fig figcaption{font-family:var(--f-ui);font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.04em;text-indent:0}
+@media (min-width:900px){.chap .fig{margin-inline:-8em}}
+.chap .qr{text-indent:0;margin:1.4em 0}
+.chap .qr img{width:160px;height:160px;border-radius:8px;background:#fff;padding:10px;border:1px solid var(--rule)}
+.chap a{color:var(--gold);text-underline-offset:3px;word-break:break-all}
+.tcy{text-combine-upright:none}
+
+.pager{max-width:var(--measure);margin:clamp(48px,8vw,80px) auto 0;padding-top:24px;border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;font-size:var(--fs)}
+.pager a{display:grid;gap:4px;padding:16px 18px;border:1px solid var(--rule);border-radius:10px;text-decoration:none;background:var(--surface);min-width:0}
+.pager a:hover{border-color:var(--gold)}
+.pager small{font-family:var(--f-ui);font-size:12px;color:var(--muted);letter-spacing:.1em}
+.pager span{font-size:15.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.pager .next{text-align:right}
+.pager .empty{visibility:hidden}
+
+/* 縦書き */
+.vmode .reader{padding-block:20px 16px}
+.vmode .vbox{height:calc(100svh - var(--bar) - 150px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:420px;
+  overflow-x:auto;overflow-y:hidden;border:1px solid var(--rule);border-radius:10px;background:var(--surface);overscroll-behavior-x:contain;direction:rtl}
+.vmode .vbox>.chap{direction:ltr}
+.vmode .chap{writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;max-width:none;height:100%;margin:0;padding:2.4em 2em;width:max-content;min-width:100%}
+.vmode .chap-head{margin:0 0 0 3em;padding-top:2em}
+.vmode .chap-head .num{font-size:2.4em;text-combine-upright:all}
+.vmode .chap p{margin:0;text-indent:1em}
+.vmode .chap section.level2{margin-top:0;margin-right:3em}
+.vmode .chap h2{margin:0 0 0 1.5em;padding-top:3em}
+.vmode .chap h2::after{width:1px;height:auto}
+.vmode .chap .fig{margin:0 2em;height:100%;display:flex;align-items:center}
+.vmode .chap .fig a{writing-mode:horizontal-tb}
+.vmode .chap .fig img{width:auto;height:auto;max-height:calc(100% - 20px);max-width:min(78vw,900px)}
+.vmode .chap .fig figcaption{display:none}
+.vmode .tcy{text-combine-upright:all;-webkit-text-combine:horizontal}
+.vmode .chap .qr img{writing-mode:horizontal-tb}
+.vhint{font-family:var(--f-ui);font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
+.vmode .pager{margin-top:24px}
+
+@media (max-width:720px){
+  .hero .inner{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .cover{width:min(240px,62vw)}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .toc a{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .toc .l{grid-column:1/-1}
+  .bar .where{display:none}
+  .bar .inner{justify-content:space-between}
+  .chap .fig{margin-inline:-8px}
+}
+</style>
+
+<div id="app"></div>
+<template id="t-intro"><p>ガレアとはどのようなコミュニティなのか、立ち上がりから現在、そして未来について書きました。</p>
+<p>ガレアが現在取り組んでいる活動やこれからやろうとしていることを読んで「私も何かやってみたい」とアイディアが膨らむ時間になったら嬉しいです。</p>
+<p>ガレアは関わってくれた人たちによって、ここまで発展してきました。</p>
+<p>次の発展は新しく関わる人も加わり、更に面白いことが起こりそうです。</p></template>
+<template id="t-ch1"><p>ガレアを始めた根底には母の死があります。</p>
+<p>母は2023年に白血病で亡くなりました。</p>
+<p>母がいつも人のために何かをしようとしていた姿が母の死後、度々思い出されました。</p>
+<p>母の死から数か月後、今度は私が病気で命の危機に陥りました。</p>
+<p><strong>「もし命が助かったら、救われた命を人のために使いたい」と思いました。</strong></p>
+<p>そして無事に退院できた時、決意は固まりました。</p>
+<p>ちょうど東京から群馬に移住した頃で地域課題を直接見る機会も増えました。</p>
+<p>特に空き家はよく目にとまりました。</p>
+<p>「この分野は地域の人たちと深く関われそうだ」</p>
+<p>そう思って【空き家課題】に挑戦することを決めました。</p>
+<p>空き家を改修する費用は母が残してくれた遺産を使いました。</p>
+<p>ガレアは母が残してくれた遺産かもしれません。</p>
+<figure class="fig">
+<img alt="ガレアが生まれるまでの道のり" decoding="async" height="942" loading="lazy" src="img/ch1.webp" width="1670"/>
+</figure></template>
+<template id="t-ch2"><p>「ガレア」とは群馬の地域コミュニティです。</p>
+<p>そのコミュニティで運営する場所が「ガレア前橋」です。</p>
+<p>オンラインコミュニティ「ガレア」から始まりリアルなスペース「ガレア前橋」が生まれました。</p>
+<p>いきなり空き家活用ではなく先にオンラインコミュニティを作ったことで空き家改修の際に多くの人に協力してもらえました。</p>
+<p>何かを続けるには根気がいります。私一人では続けられなかったガレア。</p>
+<p>今も続いているのは関わってくれた人たちのおかげです。</p>
+<p>ガレアを通して自分の弱さに打ちひしがれ、同時に手を差し伸べてくれる人の有難さを知りました。</p>
+<p>心の支えだけでなく、経済的にも支えてもらいました。</p>
+<p>ガレア前橋を利用してくれた方々のおかげで場を継続できました。</p>
+<p>この場を借りてお礼を言いたいです。</p>
+<p><strong>「ガレアに関わってくれて、ありがとうございます」</strong></p>
+<p>忙しくてガレア前橋に行けないけど応援したい、という声もありました。</p>
+<p>ガレア前橋に来れなくても関われる方法をこれから考えていきます。</p>
+<p>この本もその<span class="tcy">1</span>つです。</p>
+<p>本の後半にはオンラインから関われる施策も出てくるのでお楽しみに。</p></template>
+<template id="t-ch3"><p>GALYEA（ガレア）は</p>
+<p>Gunma　Advance　Laboratory</p>
+<p>（群馬先進研究所）</p>
+<p>を図のように反時計回りで頭文字を取ったら出てきました。</p>
+<figure class="fig">
+<img alt="GALYEAの名前の由来" decoding="async" height="450" loading="lazy" src="img/ch3.webp" width="800"/>
+</figure>
+<p>名前の通り群馬で先進的な研究をする場所としてガレアを始めました。</p>
+<p>主な研究は<span class="tcy">3</span>つ。</p>
+<ul>
+<li>①空き家の可能性</li>
+<li>②地域（特に前橋）の可能性</li>
+<li>③AI時代における人の可能性</li>
+</ul></template>
+<template id="t-ch4"><section class="level2" id="ch4-1">
+<h2><span class="tcy">4</span>-<span class="tcy">1</span>　空き家の可能性</h2>
+<p>ガレアでは前橋駅から徒歩<span class="tcy">8</span>分の空き家をリノベーションして「ガレア前橋」という地域コミュニティスペースを運営しています。</p>
+<p>築<span class="tcy">50</span>年の誰も使っていなかった場所が今では多くの人に使ってもらえて家も喜んでくれている気がします。</p>
+<p>これから空き家は増えます。</p>
+<p>【高齢化社会】というのは【空き家オーナー相続加速社会】とも言い換えることができます。</p>
+<p>これから空き家を親から受け継ぐ息子さん、娘さんたちが困らないように空き家活用の研究は必要です。</p>
+<p>ガレア前橋は空き家の可能性を見つける実験場になります。</p>
+<p>実際にガレア前橋をやってみて思ったことは</p>
+<p>「なんだか、おばあちゃんの家みたいだ」</p>
+<p>です。</p>
+<p>実家に戻ってきたような安心感。</p>
+<p>良い面だけでなく、</p>
+<p>階段が急。</p>
+<p>断熱が甘い。</p>
+<p>など弱点もありますが、時間を刻んできたからこそ出せる価値もあります。</p>
+<p>実家のようなガレア前橋を見て、これからの空き家の未来に目を向けてみませんか？</p>
+<p><strong>あなたのアイディア<span class="tcy">1</span>つで空き家の未来は変わります。</strong></p>
+</section>
+<section class="level2" id="ch4-2">
+<h2><span class="tcy">4</span>-<span class="tcy">2</span>　地域（特に前橋）の可能性</h2>
+<p>知れば知るほど面白い地域、前橋。</p>
+<p>この前橋で様々な立場の人が活動しています。</p>
+<p>前橋駅を降りたところから文章で街歩きをしてみます。</p>
+<p>前橋駅北口を出ると目の前に広がるのは、けやき通り。</p>
+<p>東京の山手線沿いに住んでいるとどこを降りても人の多さに圧迫されます。</p>
+<p>対して前橋駅は開放感が溢れています。</p>
+<p>駅から前に進むと左手側には「AQERU（アクエル）前橋」。</p>
+<p><span class="tcy">1</span>階には大型書店とカフェPRONTO、<span class="tcy">2</span>階には「ヒストリア前橋」。</p>
+<p>ヒストリア前橋では前橋を襲った<span class="tcy">4</span>つの危機をエンターテイメントを通して知ることができます。</p>
+<p>ここで前橋の歴史をインプットしてから街を歩くと見える景色が変わります。</p>
+<p>再び歩き始めると、けやき通りの途中、右手側に「ガレア前橋」が見えます。</p>
+<p>そのまま進み五差路を左斜め前に。</p>
+<p>今度は「前橋プラザ元気<span class="tcy">21</span>」が出てきます。</p>
+<p>ここは休憩するのに最適スポット。</p>
+<p>無料の給水スポットもあります。</p>
+<p>ここから道沿いに徒歩<span class="tcy">5</span>分、ついにメイン商店街が出てきます。</p>
+<p>この商店街を良くしようと眼鏡ブランド「JINS」が力を入れています。</p>
+<p>他にも「前橋リビングラボ」や「COMN（コム）」など人が集まる交流の場があります。</p>
+<p>名前を出していくときりがないありません。</p>
+<p>最後に紹介したいのは商店街からさらに歩いて<span class="tcy">10</span>分、県庁<span class="tcy">32</span>階にあるイノベーション創出拠点「NETSUGEN」。</p>
+<p>地域課題に挑戦する人たちが集まる場所で、イベントが毎日のように開催されています。</p>
+<p><strong>ステークホルダーが多い街だから人と人がどのように手を取り合えるのか研究のし甲斐があります。</strong></p>
+<p>ここまで地域プレイヤーが多いのに、移住したばかりの時は正直どこに相談に行けばいいのかわからなかったです。</p>
+<p>土地勘がない人が県外から来ても挑戦しやすいように、できることはまだありそうです。</p>
+</section>
+<section class="level2" id="ch4-3">
+<h2><span class="tcy">4</span>-<span class="tcy">3</span>　AI時代における人の可能性</h2>
+<p>目まぐるしく進化するAI。</p>
+<p>そんなAI時代に人はどう進化していくのか。</p>
+<p>不安が募る中、期待もしています。</p>
+<p>資本主義社会において、働いていると常に成長を求められます。</p>
+<p>そこはAIの力を借りて、</p>
+<p>人間らしく生きることを探求したい今日このごろです。</p>
+<p><strong>のんびり生きる才能。</strong></p>
+<p><strong>意味がなさそうなことを楽しむ才能。</strong></p>
+<p><strong>道草を楽しむ才能。</strong></p>
+<p>ガレアは資本主義社会から離れています。</p>
+<p>離れているから見えてくるものがあるかもしれません。</p>
+<p>じっくりと、</p>
+<p>ゆっくりと、</p>
+<p>人を観察する中で見えてくるものがありそうです。</p>
+<figure class="fig">
+<img alt="ガレアの3つの研究" decoding="async" height="1012" loading="lazy" src="img/ch4.webp" width="1800"/>
+</figure>
+</section></template>
+<template id="t-ch5"><p>ガレアでは<span class="tcy">8</span>つの活動を行っています。</p>
+<p>これら全てはガレアに関わってくれる人がいたから生まれました。</p>
+<p>これから紹介する<span class="tcy">8</span>つの活動を見ながら</p>
+<p>「私は〇〇がやってみたい」</p>
+<p>「今やっていること、ガレアとコラボしたらもっと面白くなるかもしれない」</p>
+<p>と能動的な読書を提供できたら幸いです。</p>
+<section class="level2" id="ch5-1">
+<h2>①地域コミュニティ</h2>
+<p>Xで知り合った群馬の農家さんに会うところから始まりました。</p>
+<p>その農家さんがガレアの構想を一緒に考えてくれて、ガレアが誕生しました。</p>
+<p>私<span class="tcy">1</span>人では始める勇気が持てませんでした。</p>
+<p>最初の一歩が一番重たかったです。</p>
+<p>始めてみたら多くの人が集まってくれました。</p>
+<p>Discordというアプリを使い、オンラインで交流する場に100人以上の方が参加。</p>
+<p>そこから様々なプロジェクトが派生。</p>
+<p>今はDiscordからオープンチャットにオンライン交流の場を移し交流しています。</p>
+<p>この先はオンラインだけではないリアルな活動について話をしていきます。</p>
+<p><strong>地域コミュニティにおいてリアルな場の重要性を、実際にやってみて学びました。</strong></p>
+</section>
+<section class="level2" id="ch5-2">
+<h2>②空き家活用</h2>
+<p>地域コミュニティをオンラインだけで運営するのは難しいです。</p>
+<p>ガレアもオンラインだけでなくガレア前橋というリアルな地域コミュニティがあったからこそ関わる人が増えました。</p>
+<p>オンラインよりもリアルな場に人は愛着を持つのかもしれません。</p>
+<p>しかしリアルな場があったとしても進展がなければ人は離れていきます。</p>
+<p>正直な話、私は場所さえ作れば人は集まると思っていました。</p>
+<p>現実はそう甘くなく、ガレア前橋も何か策を打たなければ立ち行かない状況です。</p>
+<p>これからやるべきことは多いけれど、そこにやり甲斐があります。</p>
+<p><strong>大きな後ろ盾はなく、</strong></p>
+<p><strong>ただ純粋に群馬が好きな移住者から始まったガレア前橋。</strong></p>
+<p><strong>その条件で継続できる事例を作れたら</strong></p>
+<div class="gap">
+</div>
+<p><strong>空き家活用の未来は明るいかもしれません。</strong></p>
+</section>
+<section class="level2" id="ch5-3">
+<h2>③地域掲示板</h2>
+<p>ガレア前橋を継続させるための施策の<span class="tcy">1</span>つに地域掲示板があります。</p>
+<p>コンセプトはリアルtwitter。</p>
+<p>名前はガレッター。</p>
+<p>群馬大学起業サークルPUGの皆さんがアイディアを出し実際に形にしてくれました。</p>
+<p>SNSで投稿すると</p>
+<p>「叩かれるかもしれない」</p>
+<p>と不安を感じている人は多いです。</p>
+<p>できるだけ心理的安全性を保ち自身の持つ意見やアイディアを発信できる場がガレッターです。</p>
+<p>更に投稿数が少ないからこそ<span class="tcy">1</span>つ<span class="tcy">1</span>つの投稿に注目が集まります。</p>
+<p>コラボも生まれやすいかもしれません。</p>
+<p>いや、コラボが生まれやすいようにガレアが働きかけます。</p>
+<p>地域を活性化させるには人と人が手を取り合うことが必要です。</p>
+<p><strong>それを加速させるのがガレッターです。</strong></p>
+</section>
+<section class="level2" id="ch5-4">
+<h2>④オンラインショップ</h2>
+<p>ガレアを活性化させるために準備したリアルスペース「ガレア前橋」。</p>
+<p>そのガレア前橋を継続するためにはお金が必要です。</p>
+<p>今まではガレア前橋の利用料金のみで運営をしていました。</p>
+<p>そんな時、</p>
+<p>「ガレア前橋には忙しくて行けないけど応援したい」</p>
+<p>という声をもらい、オンラインからガレア前橋の継続に関われる方法を考えました。</p>
+<p>そこで思い浮かんだのがオンラインショップです。</p>
+<p>SUZURIというグッズ制作から在庫管理、郵送までワンストップで行ってくれる便利サービスを発見。</p>
+<p>ガレアには幸いにもキャラクターが多く存在しています。</p>
+<p>彼らの活躍の場にもなるなら一石二鳥。</p>
+<p>こうして生まれたオンラインショップ、グッズは少しずつ増やす予定です。</p>
+<p>最初は<span class="tcy">5</span>つほど用意しました。</p>
+<p>ガレアのHPから見れるのでぜひご覧ください。</p>
+<p>「こんなグッズ作ってほしい」</p>
+<p>などの声をもらえると次の商品の構想が練れるので有難いです。</p>
+</section>
+<section class="level2" id="ch5-5">
+<h2>⑤ZINEによる出版</h2>
+<p>ガレア前橋で2025年にZINEのイベントが開催されました。</p>
+<p>ZINE（ジン）とは、個人や少人数のグループが、出版社を通さずに自由なテーマや形式で作る「自主制作の小冊子」のことです。</p>
+<p>そのイベントでZINEの魅力を知り私もエッセイのZINEを作成しました。</p>
+<p>書いてみると自分の頭の中にあることが可視化される気持ちよさを感じました。</p>
+<p>AI時代、簡単に文章が出てきます。</p>
+<p>しかし、自分の頭をフル回転しながら言葉<span class="tcy">1</span>つ<span class="tcy">1</span>つを紡ぎ、それらが合わさり生まれる文章はなんだか味わい深いです。</p>
+<p>これからガレアでは</p>
+<p>「何か書いてみたい人」</p>
+<p>を応援したいです。</p>
+<p>ZINEを作りたい人がいたら一緒に作りましょう。</p>
+<p>（ZINEを作るイベントを開催予定です）</p>
+<p>そして作ったZINEをガレアに置いて欲しいです。</p>
+<p>ZINEに特化した本棚をガレア前橋に作ろうと思います。</p>
+<p>ZINEを作って出版できる場をガレアは提供します。</p>
+<p><strong>名前は「ガレア出版」。</strong></p>
+<p>ガレア出版は皆さんの書籍化を応援しています。</p>
+</section>
+<section class="level2" id="ch5-6">
+<h2>⑥謎解き</h2>
+<p>2026年<span class="tcy">7</span>月<span class="tcy">1</span>日からマエバシダイブという前橋の広瀬川を舞台にした謎解きコンテンツをリリースしました。</p>
+<p>謎解きの専門家の方が作ってくれたマエバシダイブ。</p>
+<p>このおかげで地域との新しい繋がりができました。</p>
+<p>特に広瀬川沿いにあるお店の方々と初めて対話をすることができました。</p>
+<p>そして町内会の人が自発的にマエバシダイブを使ったイベントを企画してくれていることを回覧板で知りました。</p>
+<p>始まってまだ<span class="tcy">3</span>カ月ですが地域と新たな接点を持つことができました。</p>
+<p>現在（2026年<span class="tcy">10</span>月<span class="tcy">9</span>日）のマエバシダイブの公式LINE登録者数は733人。</p>
+<p>プレイ人数は239人。</p>
+<p>クリア人数は117人。</p>
+<p>クリア率は約<span class="tcy">5</span>割。</p>
+<p><strong>あなたはどこまで解けるか広瀬川でマエバシダイブを試してみてください。</strong></p>
+</section>
+<section class="level2" id="ch5-7">
+<h2>⑦podcastで地域ラジオ</h2>
+<p>podcast（ポッドキャスト）とは、インターネットを通じて音声データを配信するソーシャルメディアのことを言います。</p>
+<p>これを使えば誰でもラジオ番組が作れます。</p>
+<p>便利な時代です。</p>
+<p>ガレアでは「マエバシアンダーグラウンド」というpodcastを2025年に始めました。</p>
+<p>前橋で活動する人、これから前橋で活動しようとしている人にインタビューして発信しています。</p>
+<p>何かを新しく始める時、</p>
+<p>「誰にも届かないかもしれない」</p>
+<p>という不安に駆られます。</p>
+<p>誰にも届かない。</p>
+<p>何も反応がない。</p>
+<p>そう思うと足が止まります。</p>
+<p>初めて挑戦する人は尚更そうなります。</p>
+<p>初めて挑戦する人の背中を押すpodcastにマエバシアンダーグラウンドがなったらいいなと思っています。</p>
+<p>そして、それを聴いて次の挑戦者が生まれたら嬉しくて飛び跳ねる気がします。</p>
+<p><strong>幸せは小さなところにあるし、その幸せが伝播しやすいのがpodcastの特性かもしれません。</strong></p>
+</section>
+<section class="level2" id="ch5-8">
+<h2>⑧群馬先進研究所</h2>
+<p>群馬で先進技術をどんどん使っていきます。</p>
+<p>AI、ロボット、web3、メタバース。</p>
+<p>新しい技術は使わないとわかりません。</p>
+<p>使うと良いところ、悪いところが見えてきます。</p>
+<p>地域にどのように活用できるのか、地域に当てはめてみて初めてわかります。</p>
+<p>ガレアはその繰り返しをやりながら研究を少しずつ前に進めていきます。</p>
+<p>あなたが試してみたい新しい技術はありますか？</p>
+<p>一緒にやってみましょう。</p>
+<p>何でもやってみなければ始まりません。</p>
+<p>始めてみると足りないものが見えたり、次のアイディアが出てきたりします。</p>
+<p><strong>一人でやるのは大変だから一緒にやる、それがガレア、群馬先進研究所です。</strong></p>
+<figure class="fig">
+<img alt="ガレアの8つの活動" decoding="async" height="1501" loading="lazy" src="img/ch5.webp" width="1800"/>
+</figure>
+</section></template>
+<template id="t-ch6"><p>ガレアの未来の可能性について話をします。</p>
+<p>①～⑧の分野が発展していく中で、きっと読んでくださっている方のやりたいことと重なります。</p>
+<p><strong><span class="tcy">6</span>章では、アイディアを広げていきます。</strong></p>
+<section class="level2" id="ch6-1">
+<h2>①地域コミュニティ×地域コミュニティ</h2>
+<p>ガレアという地域コミュニティを始めたことで共に活動する仲間ができました。</p>
+<p>知り合った人の中には既に自身で地域活動をされている方もいて、その方が運営する団体がありました。</p>
+<p>既存の地域コミュニティを見ると、ガレアにない要素を持っていて、互いに力を合わせれば更に大きな地域活動を生み出せると感じました。</p>
+<p>ガレアはそのような地域コミュニティとのコラボを積極的に取り入れていきたいです。</p>
+<p>この話を聞いて</p>
+<p>「一緒に何かやってみたいかも」</p>
+<p>と思ってくれた方、連絡ください。</p>
+<p>アイディアベースで話すだけでも何か生まれるかもしれません。</p>
+<p>小さなアイディアから大きな活動に繋がる事例はたくさんあります</p>
+<p>ワクワクすることを前橋で一緒にやりましょう。</p>
+<p><strong>ガレアはコラボレーションを推奨するオープンイノベーションなジャンクション（交差点・合流点）です。</strong></p>
+</section>
+<section class="level2" id="ch6-2">
+<h2>②空き家×防災</h2>
+<p>ガレア前橋は空き家を活用して誕生しました。</p>
+<p>群馬では空き家は年々増えています。</p>
+<p>空き家は放置すると雑草が生い茂り、外から中が見えなくなり、地域のブラックボックスになります。</p>
+<p>マイナスとなる空間を放置すれば更にマイナスになり、プラスにしようと手を加えれば変化が起きます。</p>
+<p>地域の各地に点在する空き家をうまく活用すれば、いくつもの選択肢が生まれます。</p>
+<p>その内の<span class="tcy">1</span>つに防災活用が挙げられます。</p>
+<p>2026年は大雨から浸水が起こり、被害を受けた地域が多いです。</p>
+<p>浸水被害含む多様な災害に対処できる拠点が地域には必要です。</p>
+<p>空き家にしておけばマイナスで終わる場所。</p>
+<p>そこに手を加え管理し、防災道具を備えておけば、いざという時の助けになります。</p>
+<p>空き家を活用した第二、第三のガレア前橋がこれから生まれたら、</p>
+<p><strong>有事は防災拠点。</strong></p>
+<p><strong>平時は地域の多世代交流の拠点となるかもしれません。</strong></p>
+</section>
+<section class="level2" id="ch6-3">
+<h2>③地域掲示板×多世代交流</h2>
+<p>ガレア前橋にガレッターができてから訪れた人が次々に投稿をしてくれました。</p>
+<p>投稿を見ると面白いことに、やりたいことが重なっていたりします。</p>
+<p><strong>ガレッターを眺めるだけで次のコラボが見えてきます。</strong></p>
+<p>そこから地域の新しい活動が生まれそうです。</p>
+<p>SNSでは発信する勇気が持てなかったことも投稿できる地域のリアル掲示板。</p>
+<p>可能性をひしひしと感じました。</p>
+<p>こんなに素晴らしいコンテンツを、たった数週間で生み出したPUGの方々の凄さ。</p>
+<p>学生が作ったからこそ同世代にも親しみやすく、学生の投稿も多いです。</p>
+<p>そして元々ガレアを使ってくれていた<span class="tcy">30</span>代、<span class="tcy">40</span>代の方々も投稿してくれて、この掲示板の中で多世代交流ができています。</p>
+<p>「多世代交流」のハードルが高いイメージがありましたが、掲示板に書くだけで世代を越えた交流が生まれるなら多くの事例が生まれそうです。</p>
+<p>「越境」（立場や世代、分野の垣根を越えること）の価値が注目される昨今、リアルな掲示板から新たな事例が生まれるかもしれません。</p>
+</section>
+<section class="level2" id="ch6-4">
+<h2>④オンラインショップ×キャラクター×物語</h2>
+<p>ガレアに関わってくれた方の中に<span class="tcy">2</span>名のデザイナーがいました。</p>
+<p><span class="tcy">2</span>名のデザイナーが生み出したのが「ガレア鳥」と「テテン」です。</p>
+<p>ガレア鳥とテテンはそれぞれのデザイナーの方の魂を感じるキャラクターです。</p>
+<p>AIではなかなか追いつけない人間の熱量を秘めています。</p>
+<p>その後、生成AIの力を借りて「ダビデくん」が生まれました。</p>
+<p>ダビデくんの物語は必死に考え生成AIを使ってはいるけれど魂を感じるキャラクターになるよう願いを込めています。</p>
+<p>生成AIの登場により絵が描けない人でもキャラクターを生み出せる時代が来ました。</p>
+<p><strong>誰でも簡単にキャラクターを生み出せる時代だからこそ、どんな物語を描くのか想像力が試されています。</strong></p>
+<p>そして生み出された物語を発信するプラットフォームも今は充実しています。</p>
+<p>更にそのキャラクターのグッズも作りやすいです。</p>
+<p>ガレアでは今回SUZURIというサービスを使い在庫を持たずに簡単にグッズ制作ができました。</p>
+<p>便利なツールがそろっているので、あとはその人、その団体の個性をいかに出していくのかが試されそうです。</p>
+<p>群馬にもこれから新しいキャラクター、新しい物語が増えていくと思うとワクワクします。</p>
+<p><strong>あなたの作る物語をガレアは楽しみにしています。</strong></p>
+</section>
+<section class="level2" id="ch6-5">
+<h2>⑤ZINE×自己表現</h2>
+<p>初めてZINEを作ってみて</p>
+<p>「こんなに簡単に本を作ることができるのか」</p>
+<p>と驚きました。</p>
+<p>誰でも本が作れる時代。</p>
+<p>ZINEという分野を知り、実際にやってみると本を作ることが急に身近になりました。</p>
+<p>自分の脳内を可視化することで考えを整理できて、</p>
+<p>更に自分を表現するコンテンツにもなる。</p>
+<p>何か表現したい人にZINEをお勧めしたいです</p>
+<p>ZINEを作るサポートをガレアでやります。</p>
+<p>サポートした人が作ったZINEをガレア前橋に置き、訪れた人の目に留まるようにします。</p>
+<p>少しでも多くの人に届けられるように思考を巡らせます。</p>
+<p><strong>あなたの脳内を恐れずに本にしてみると面白い発見があるかもしれません。</strong></p>
+</section>
+<section class="level2" id="ch6-6">
+<h2>⑥謎解き×地元企業</h2>
+<p>マエバシダイブを作ったことで地域との繋がりができ、</p>
+<p>謎解きを楽しんでくれるユーザーの方々との繋がりができました。</p>
+<p>時間と共にマエバシダイブをプレイする人数は増えています。</p>
+<p>これから地域を楽しむコンテンツとして残していきながら、</p>
+<p>更に発展させるためにはシーズン<span class="tcy">2</span>の企画も念頭に置いています。</p>
+<p>シーズン<span class="tcy">2</span>を実現させるためには謎解きの専門家に作ってもらう費用が必要です。</p>
+<p>その費用をガレアだけでは捻出することが厳しいので、</p>
+<p>共同で作ってくれる企業を募集中です。</p>
+<p>前橋で面白い謎解きを一緒に作りませんか？</p>
+<p>興味を持った人からの連絡をお待ちしてます。</p>
+<p><strong>「マエバシダイブ　シーズン<span class="tcy">2</span>」は前橋を盛り上げたい企業と協力して形にしたいです。</strong></p>
+</section>
+<section class="level2" id="ch6-7">
+<h2>⑦podcast×人間らしさ</h2>
+<p>podcast「マエバシアンダーグラウンド」でインタビューする中で見えてきたものがあります。</p>
+<p>その人と話をする中で少しずつ見えてくるその人らしさ。</p>
+<p>これは文章では見えづらく、podcastで見やすいです。</p>
+<p>効率性を求めるAIとは対照的に人間は非効率に見える部分に重要な情報があったりします。</p>
+<p><strong>その非効率なところに人間らしさがあり、人間らしさを引き出すのにpodcastは相性が良さそうです。</strong></p>
+<p>これからAIが発展するほどAIを使う人は増えAIコンテンツが溢れます。</p>
+<p>大量コンテンツ時代の到来です。</p>
+<p>その世界において、人間らしさを意識的に、または潜在的に求める人は増えるでしょう。</p>
+<p>ガレアは人間らしさを追求していきたいです。</p>
+<p>面白い人を見つけて、その人の活動を発信したいです。</p>
+<p><strong>人間らしさ溢れる人をガレアは両手を挙げてお迎えします。</strong></p>
+</section>
+<section class="level2" id="ch6-8">
+<h2>⑧群馬先進研究所×地域課題</h2>
+<p>⑦でAIではなく人間らしさに重きを置いていると話しておきながら、</p>
+<p>ガレアはAI活用に積極的です。</p>
+<p>AIだけでなくロボット、web3、メタバースなど先進技術の情報を集め、使い、研究しています。</p>
+<p>使ってみてこそわかることがあります。</p>
+<p>使うことでメリット、デメリットの両面を知り、どの分野に活用するかを考えます。</p>
+<p>避けられない社会課題に人手不足が挙げられます。</p>
+<p>少子高齢化社会において人が足りない分野からロボットの力を借りそうです。</p>
+<p>その時にロボットが群馬の地域で活躍しやすいようにガレア前橋にもロボットを置いてみました。</p>
+<p>まだロボットは動き出していません。</p>
+<p>これからロボットの専門家の方からアドバイスをもらいながらガレア前橋でも動かしてみようと思います。</p>
+<p>データを取り、分析する予定です。</p>
+<p><strong>新しい技術は地域の課題を解決する一助になるかもしれません。</strong></p>
+<figure class="fig">
+<img alt="これからの8つの掛け合わせ" decoding="async" height="1409" loading="lazy" src="img/ch6.webp" width="1800"/>
+</figure>
+</section></template>
+<template id="t-ch7"><p>2024年<span class="tcy">9</span>月にガレアが始まり、<span class="tcy">2</span>年間で<span class="tcy">8</span>つの柱ができました。</p>
+<p>たった<span class="tcy">2</span>年でここまで進んだことにガレアの可能性を感じています。</p>
+<p>それは地域コミュニティの可能性でもあり、空き家の可能性、前橋の可能性、人の可能性とも言い換えることができます。</p>
+<p>次の<span class="tcy">2</span>年はどんなことが起こるか全く予想できません。</p>
+<p>予想したところで全く違うことが起こりそうです。</p>
+<p>ただ今ある情報から仮説を立て、その仮説に従って前もって備えておくことには意味がありそうです。</p>
+<p>その備えによって未来の大きな変化に対応できる柔軟性が身に付きます。</p>
+<p>AIの更なる進化。</p>
+<p>少子高齢化による人手不足。</p>
+<p>戦争。</p>
+<p>災害。</p>
+<p>SNS疲れ。</p>
+<p>リアルな場の価値向上。</p>
+<p>などなど。</p>
+<p><strong>時代が目まぐるしく変わる中で変わらないものは何でしょうか？</strong></p>
+<p>ガレアは良くも悪くも資本主義社会の影響外にいます。</p>
+<p>良く言えばのんびりマイペース。</p>
+<p>悪く言えば資金難に陥りやすい。</p>
+<p>そんなガレアが継続できたら、その事例が社会に何かを問いかけるかもしれません。</p>
+<p>人間らしく発展と衰退、そして停滞を繰り返すガレア。</p>
+<p>前に進む。</p>
+<p>後ろに下がる。</p>
+<p>立ち止まる。</p>
+<p>それらを許容するガレアなら、集まる人たちも人間らしく振舞えそうです。</p>
+<p>そんなことを考えながらガレアの可能性に期待しています。</p>
+<p>関わる人たちによって常に変化するガレア。</p>
+<p>まるで生き物のようです。</p>
+<p>人が反映されやすい場だから</p>
+<div class="gap">
+</div>
+<p>切に願っていることは</p>
+<div class="gap">
+</div>
+<p>「悪く利用してやろう」</p>
+<p>というオオカミのような人ではなく</p>
+<div class="gap">
+</div>
+<p>「なんだかいい場所だな」</p>
+<p>とガレアを第<span class="tcy">2</span>の実家のように思ってくれる心の豊かさを持つ人に来て欲しいです。</p>
+<p><strong>ガレアはみんなの実家であり<br/>
+疲れた人が回復できる居場所です。</strong></p>
+<p>ガレアの可能性は、そんなところにあると思います。</p>
+<figure class="fig">
+<img alt="変わる時代と、変わらない場所" decoding="async" height="1485" loading="lazy" src="img/ch7.webp" width="1800"/>
+</figure></template>
+<template id="t-ch8"><p>ガレアに可能性が溢れている一方で足りない面もあります。</p>
+<section class="level2" id="ch8-1">
+<h2>①空間演出</h2>
+<p><strong><span class="tcy">1</span>つ目は【空間演出】。</strong></p>
+<p>現状、ガレアに人が集まるのはイベントの時だけです。</p>
+<p>イベントがない時にも思わず訪れたくなる空間を目指すとまだ足りない点が多いです。</p>
+<p>誰かガレアを素敵な場所にしてくれませんか？</p>
+<p>空間演出をしてみたい方、絶賛募集中です。</p>
+<p>今までの実績がなくても大丈夫です。</p>
+<p>やってみたい、という想いがあれば大歓迎。</p>
+<p>ガレアは挑戦したい人の居場所なので、初めて挑戦する人を求めています。</p>
+</section>
+<section class="level2" id="ch8-2">
+<h2>②イベント企画不足</h2>
+<p><strong>ガレアの弱点、<span class="tcy">2</span>つ目は【イベント企画不足】。</strong></p>
+<p>前述の通りガレアに人が集まるタイミングはイベント時です。</p>
+<p>にもかかわらずイベントを企画する人が少ないです。</p>
+<p>月に<span class="tcy">1</span>～<span class="tcy">2</span>名ほど。</p>
+<p>ガレアの収益の大半はイベント利用料金です。</p>
+<p>継続のためにはイベントは月<span class="tcy">5</span>～<span class="tcy">6</span>回が理想です。</p>
+<p>ガレアを助けると思ってイベントを企画してみませんか？</p>
+<p>今までヨガ、お茶会、漫画交流会、ボードゲーム交流会、ZINE販売会などが開催されてきました。</p>
+<p>アイディア段階でも構いません。</p>
+<p>ご連絡お待ちしております。</p>
+<p>（公式LINEから連絡できます）</p>
+</section>
+<section class="level2" id="ch8-3">
+<h2>③地元企業との繋がり</h2>
+<p><strong>弱点<span class="tcy">3</span>つ目は【地元企業との繋がりが少ないこと】。</strong></p>
+<p>空き家リノベーションで「ガレア前橋」が誕生した時、地元の大学生と地域の人々がDIY作業を手伝ってくれました。</p>
+<p>謎解きコンテンツ「マエバシダイブ」を通して地域のお店、行政、公民館と繋がりました。</p>
+<p>ガレアがまだ繋がりが薄いのは地元企業です。</p>
+<p>資本主義から離れているガレアは普通に活動していると地元企業との出会いがありません。</p>
+<p>このまま交わらない世界線もありますが、資本主義の中で日々成長し、力を持つ地元企業と手を取り合うことで生まれる化学反応を見てみたいです。</p>
+<p>両極に位置するものが組み合わさると、イノベーションが起こりやすいです。</p>
+<p>企業側のメリットは正直わかりません。</p>
+<p>やってみたらきっと見えてきます。</p>
+<p>「とりあえずやってみる」</p>
+<p>というのが資本主義の中では難しいのは百も承知です。</p>
+<p>しかし、直感を信じてガレアと一緒に何かやってみませんか。</p>
+<p>全ては小さな実験から始まります。</p>
+</section>
+<section class="level2" id="ch8-4">
+<h2>④マーケティング</h2>
+<p><strong>最後の弱点は【マーケティング】です。</strong></p>
+<p>今まで口コミでガレアは広がってきました。</p>
+<p>これまでガレアに関わってくれた人たちが知り合いに紹介してくれたからガレアに新しい人が来てくれました。</p>
+<p>続けて口コミも狙いながら、</p>
+<div class="gap">
+</div>
+<p>マーケティングにも力を入れていきたいです。</p>
+<p>目標は<span class="tcy">1</span>万人。</p>
+<p>日本全国にいる<span class="tcy">1</span>万人ではなく群馬にいる<span class="tcy">1</span>万人にガレアを知ってもらいたいです。</p>
+<p>まずは群馬、そこで基盤を作り、日本、世界へと拡大。</p>
+<p>どうやったら群馬の<span class="tcy">1</span>万人に届くのか？</p>
+<p>口コミでは頑張っても1000～2000人が限界。</p>
+<p>マーケティングの実績がある方でなくても、マーケティングに興味を持つ人、大歓迎です。</p>
+</section>
+<section class="level2" id="ch8-5">
+<h2>関わってくれる方へ</h2>
+<p>以上でガレアの弱点の共有はお終いです。</p>
+<p><span class="tcy">4</span>つの弱点を共有し、それぞれ人財を募集させてもらいました。</p>
+<p>先にお伝えしておくと、お金は出ません。</p>
+<p>逆にイベント企画はお金がかかります。<br/>
+（ガレア前橋利用料金：主催者500円、参加者も500円）</p>
+<p>それでもガレアに関わってみたいという方と出会えたら嬉しいです。</p>
+<p>ぜひガレア公式LINEから問い合わせてください。</p>
+<p><strong>まずは気軽に「やってみたいこと」を一言でもいいので教えてもらえたら、<br/>
+そこから何かが始まりそうです。</strong></p>
+<figure class="fig">
+<img alt="足りない4つのピース" decoding="async" height="1462" loading="lazy" src="img/ch8.webp" width="1800"/>
+</figure>
+</section></template>
+<template id="t-last"><p>ガレアでは短所より長所を見ます。</p>
+<p>短所で落ち込んでいる人はぜひお越しください。</p>
+<p>各自の長所で助け合いましょう。</p>
+<p>短所を覆うほど長所を伸ばして、</p>
+<p>短所は互いに支え合うことで乗り越えていきたいです。</p>
+<p>あなたの長所を伸ばせる環境をガレアは提供します。</p>
+<p>あ、違いました。</p>
+<p>「提供します」よりも「一緒に作りましょう」のほうが楽しそうです。</p>
+<p>長所を伸ばす過程も楽しみながら互いを生かし合える環境で、</p>
+<div class="gap">
+</div>
+<p>想像以上の地域活動をガレアと共に。</p>
+<p>何事も実験してみないと始まりません。</p>
+<p><strong>群馬先進研究所、ガレアはあなたと実験できる日を楽しみにしています。</strong></p>
+<figure class="fig">
+<img alt="あなたとガレア" decoding="async" height="1260" loading="lazy" src="img/last.webp" width="1800"/>
+</figure></template>
+<template id="t-line"><p>あなたのアイディアをガレア公式LINEに送ってみてください。</p>
+<p>アイディアはどんなものでも構いません。</p>
+<p>例えば．．．</p>
+<ul>
+<li>空間演出をしてみたい</li>
+<li>イベントを企画してみたい</li>
+<li>ZINEを作ってみたい</li>
+<li>企業として一緒に何かやってみたい</li>
+<li>まだ形になっていないけれど、やってみたいことがある</li>
+</ul>
+<p>など</p>
+<p><strong>相談の流れ</strong></p>
+<p>①LINEで送る<br/>
+やってみたいことを、トークに自由に書いてください。</p>
+<p>②ガレア運営が回答<br/>
+いただいた内容を拝見し、ガレア運営からお返事します。</p>
+<p>③いっしょに形にする<br/>
+ガレアが持つ知見と資源を使い、あなたのやりたいことに伴走します。</p>
+<p class="qr">
+<img alt="ガレア公式LINEのQRコード" height="160" loading="lazy" src="img/line_qr.png" width="160"/>
+</p>
+<p>ガレア公式LINE：<a class="uri" href="https://lin.ee/ZqEwuYE">https://lin.ee/ZqEwuYE</a></p>
+<p><strong>読み終えた今</strong></p>
+<p><strong>この時が、</strong></p>
+<p><strong>あなたとガレアの実験の始まりです。</strong></p></template>
+
+<script>
+(function(){
+  const META = [{"id": "intro", "num": "", "label": "", "title": "はじめに", "subs": [], "chars": 179}, {"id": "ch1", "num": "1", "label": "第一章", "title": "ガレアを始めた理由", "subs": [], "chars": 315}, {"id": "ch2", "num": "2", "label": "第二章", "title": "ガレアとは", "subs": [], "chars": 455}, {"id": "ch3", "num": "3", "label": "第三章", "title": "ガレアの名前の由来", "subs": [], "chars": 145}, {"id": "ch4", "num": "4", "label": "第四章", "title": "ガレアの3つの研究", "subs": ["4-1　空き家の可能性", "4-2　地域（特に前橋）の可能性", "4-3　AI時代における人の可能性"], "chars": 1422}, {"id": "ch5", "num": "5", "label": "第五章", "title": "現在の取り組み", "subs": ["①地域コミュニティ", "②空き家活用", "③地域掲示板", "④オンラインショップ", "⑤ZINEによる出版", "⑥謎解き", "⑦podcastで地域ラジオ", "⑧群馬先進研究所"], "chars": 2871}, {"id": "ch6", "num": "6", "label": "第六章", "title": "これからの取り組み", "subs": ["①地域コミュニティ×地域コミュニティ", "②空き家×防災", "③地域掲示板×多世代交流", "④オンラインショップ×キャラクター×物語", "⑤ZINE×自己表現", "⑥謎解き×地元企業", "⑦podcast×人間らしさ", "⑧群馬先進研究所×地域課題"], "chars": 3130}, {"id": "ch7", "num": "7", "label": "第七章", "title": "ガレアの可能性", "subs": [], "chars": 705}, {"id": "ch8", "num": "8", "label": "第八章", "title": "ガレアの弱点", "subs": ["①空間演出", "②イベント企画不足", "③地元企業との繋がり", "④マーケティング", "関わってくれる方へ"], "chars": 1388}, {"id": "last", "num": "", "label": "最後の章", "title": "あなたとガレア", "subs": [], "chars": 253}, {"id": "line", "num": "", "label": "", "title": "ガレア公式LINE", "subs": [], "chars": 306}];
+  const BOOK_ABOUT = {
+    lead: "群馬県前橋市で、築50年の空き家をリノベーションした地域コミュニティスペース「ガレア前橋」を運営するGALYEA（ガレア／群馬先進研究所）。本書は、その立ち上げからの2年間の歩みと、これからの構想をまとめた一冊です。著者は東京から群馬に移住し、大きな後ろ盾のない個人としてガレアを始めました。",
+    learn: ["なぜ始めたのか、なぜ続けられているのか","名前の由来と、空き家・地域・AI時代の人という3つの研究テーマ","地域掲示板「ガレッター」、ZINE、謎解き「マエバシダイブ」など8つの活動","これからの8つの掛け合わせと、包み隠さず書いた4つの弱点"]
+  };
+  const app = document.getElementById('app');
+  const store = {
+    get(k,d){try{const v=localStorage.getItem('galyea:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+    set(k,v){try{localStorage.setItem('galyea:'+k,JSON.stringify(v))}catch(e){}}
+  };
+  let fsize = store.get('fs', 17), vertical = store.get('v', false);
+  const minutes = c => Math.max(1, Math.round(c / 500));
+  const esc = s => s.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const label = c => c.label || (c.id === 'intro' ? 'はじめに' : '付録');
+
+  function home(){
+    document.documentElement.classList.remove('vmode');
+    document.title = 'ガレアの書';
+    const total = META.reduce((a,c)=>a+c.chars,0);
+    app.innerHTML = `
+    <header class="hero"><div class="wrap"><div class="inner">
+      <figure class="cover"><img src="img/cover.webp" alt="『ガレアの書』の表紙" width="900" height="1350"></figure>
+      <div class="hero-copy">
+        <p class="pub">群馬先進研究所（GALYEA）</p>
+        <h1>ガレアの書</h1>
+        <p class="sub">地域活動の現在と未来</p>
+        <p class="author">Gozi</p>
+        <p class="epi">GALYEA（ガレア）に集まった人たちの「やりたいこと」を実現させたい、そんな想いでこの本を書きました。</p>
+        <div class="actions">
+          <a class="btn primary" href="#intro">はじめから読む</a>
+          <a class="btn" href="#contents">目次を見る</a>
+        </div>
+      </div>
+    </div></div></header>
+    <main>
+      <section class="section wrap" aria-labelledby="about-h"><div class="inner">
+        <div class="sec-head"><h2 id="about-h">この本について</h2><p>全${META.length}章・約${(Math.round(total/1000)*1000).toLocaleString()}字・読了の目安 約${minutes(total)}分</p></div>
+        <div class="about" style="margin-top:28px">
+          <div><h3>どんな本？</h3><p>${BOOK_ABOUT.lead}</p></div>
+          <div><h3>この本でわかること</h3><ul>${BOOK_ABOUT.learn.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        </div>
+      </div></section>
+      <section class="section wrap" id="contents" aria-labelledby="toc-h" style="padding-top:0"><div class="inner">
+        <div class="sec-head"><h2 id="toc-h">目次</h2><p>章を選ぶと、その章から読めます</p></div>
+        <ol class="toc">${META.map(c=>`
+          <li><a href="#${c.id}">
+            <span class="l">${label(c)}</span>
+            <span class="t">${esc(c.title)}${c.subs.length?`<span class="s">${c.subs.map(esc).join('　/　')}</span>`:''}</span>
+            <span class="m">約${minutes(c.chars)}分</span>
+          </a></li>`).join('')}
+        </ol>
+      </div></section>
+    </main>
+    ${colophon()}`;
+    window.scrollTo(0,0);
+  }
+
+  function colophon(){
+    return `<footer class="colophon wrap"><div class="inner">
+      <dl><dt>書名</dt><dd>ガレアの書　地域活動の現在と未来</dd><dt>著者</dt><dd>Gozi</dd><dt>発行</dt><dd>群馬先進研究所（GALYEA）</dd><dt>発行日</dt><dd>2026年12月1日</dd></dl>
+      <p style="margin:0;align-self:end">紙の本・Kindle版も刊行しています。</p>
+    </div></footer>`;
+  }
+
+  function chapter(id, sub){
+    const i = META.findIndex(c=>c.id===id); const c = META[i];
+    const prev = META[i-1], next = META[i+1];
+    document.documentElement.classList.toggle('vmode', vertical);
+    document.title = `${c.title}｜ガレアの書`;
+    const body = document.getElementById('t-'+id).innerHTML;
+    app.innerHTML = `
+    <div class="bar"><div class="wrap"><div class="inner">
+      <a class="home" href="#">ガレアの書</a>
+      <span class="where">${label(c)}　${esc(c.title)}</span>
+      <button class="icon-btn" id="btn-set" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h7"/></svg>表示</button>
+      <button class="icon-btn" id="btn-toc" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="M3 3.5h10M3 8h10M3 12.5h10"/></svg>目次</button>
+      <div class="progress" id="progress"></div>
+    </div></div>
+      <div class="panel" id="panel" hidden>
+        <div class="row"><span class="lab">文字の大きさ</span>
+          <div class="seg" id="seg-fs">${[15,17,19,21].map((s,k)=>`<button type="button" data-fs="${s}" aria-pressed="${s===fsize}">${['小','中','大','特大'][k]}</button>`).join('')}</div></div>
+        <div class="row"><span class="lab">組み方</span>
+          <div class="seg" id="seg-v"><button type="button" data-v="0" aria-pressed="${!vertical}">横書き</button><button type="button" data-v="1" aria-pressed="${vertical}">縦書き</button></div></div>
+      </div>
+    </div>
+    <main class="reader wrap">
+      <div class="${vertical?'vbox':''}" id="vbox">
+      <article class="chap" id="chap" style="--fs:${fsize}px">
+        <header class="chap-head">
+          <span class="lab">${label(c)}</span>
+          ${c.num?`<span class="num" aria-hidden="true">${c.num}</span>`:''}
+          <h1>${esc(c.title)}</h1>
+          <span class="meta">約${c.chars.toLocaleString()}字・読了の目安 約${minutes(c.chars)}分</span>
+        </header>
+        ${body}
+      </article>
+      </div>
+      ${vertical?'<p class="vhint">右から左へスクロールして読みます（マウスホイールでも進めます）</p>':''}
+      <nav class="pager" aria-label="前後の章">
+        ${prev?`<a href="#${prev.id}"><small>← 前の章</small><span>${esc(prev.title)}</span></a>`:`<a class="empty" aria-hidden="true" tabindex="-1"></a>`}
+        ${next?`<a class="next" href="#${next.id}"><small>次の章 →</small><span>${esc(next.title)}</span></a>`:`<a class="next" href="#"><small>おわり</small><span>表紙に戻る</span></a>`}
+      </nav>
+    </main>
+    ${colophon()}`;
+    // 図はクリックで原寸表示
+    app.querySelectorAll('.fig img').forEach(img=>{
+      const a=document.createElement('a'); a.href=img.getAttribute('src'); a.target='_blank'; a.rel='noopener';
+      a.setAttribute('aria-label', img.alt+'（画像を大きく表示）'); img.replaceWith(a); a.appendChild(img);
+      const cap=document.createElement('figcaption'); cap.textContent=img.alt+'　画像をタップすると大きく表示します'; a.after(cap);
+    });
+    wire(c, sub);
+  }
+
+  function wire(c, sub){
+    const panel=document.getElementById('panel'), bs=document.getElementById('btn-set');
+    bs.onclick=()=>{panel.hidden=!panel.hidden; bs.setAttribute('aria-expanded', String(!panel.hidden));};
+    document.getElementById('seg-fs').onclick=e=>{const b=e.target.closest('button'); if(!b) return;
+      fsize=+b.dataset.fs; store.set('fs',fsize); document.getElementById('chap').style.setProperty('--fs',fsize+'px');
+      document.querySelectorAll('#seg-fs button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));};
+    document.getElementById('seg-v').onclick=e=>{const b=e.target.closest('button'); if(!b) return;
+      const v=b.dataset.v==='1'; if(v===vertical) return; vertical=v; store.set('v',v); chapter(c.id);
+      const p=document.getElementById('panel'); p.hidden=false; document.getElementById('btn-set').setAttribute('aria-expanded','true');};
+    document.getElementById('btn-toc').onclick=openToc;
+    const prog=document.getElementById('progress');
+    if(vertical){
+      const box=document.getElementById('vbox');
+      const upd=()=>{const max=box.scrollWidth-box.clientWidth; prog.style.width=(max>0?Math.min(100,Math.abs(box.scrollLeft)/max*100):100)+'%';};
+      box.addEventListener('scroll',upd,{passive:true});
+      box.addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ box.scrollLeft-=e.deltaY; e.preventDefault(); } },{passive:false});
+      box.tabIndex=0; box.setAttribute('aria-label','本文（縦書き）');
+      box.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key===' '){box.scrollLeft-=box.clientWidth*.8;e.preventDefault()} if(e.key==='ArrowUp'){box.scrollLeft+=box.clientWidth*.8;e.preventDefault()} });
+      upd(); window.scrollTo(0,0);
+      if(sub){const el=document.getElementById(sub); if(el) el.scrollIntoView({inline:'start',block:'nearest'});}
+    } else {
+      const upd=()=>{const a=document.getElementById('chap'); if(!a) return; const r=a.getBoundingClientRect();
+        const total=r.height-window.innerHeight*.6; prog.style.width=Math.max(0,Math.min(100,(-r.top+60)/total*100))+'%';};
+      window.onscroll=upd; upd();
+      if(sub){const el=document.getElementById(sub); if(el){requestAnimationFrame(()=>{const y=el.getBoundingClientRect().top+scrollY-80; window.scrollTo({top:y,behavior:'instant'});});}}
+      else window.scrollTo({top:0,behavior:'instant'});
+    }
+  }
+
+  function openToc(){
+    const cur=(location.hash.slice(1).split('-')[0])||'';
+    const d=document.createElement('div'); d.className='drawer'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label','目次');
+    d.innerHTML=`<nav><h2>目次<button class="icon-btn" id="toc-close">閉じる</button></h2><ol>
+      <li><a href="#"><small>表紙</small>ガレアの書</a></li>
+      ${META.map(c=>`<li><a href="#${c.id}" ${c.id===cur?'aria-current="page"':''}><small>${label(c)}</small>${esc(c.title)}</a>
+        ${c.id===cur&&c.subs.length?`<ol>${c.subs.map((s,k)=>`<li><a href="#${c.id}-${k+1}">${esc(s)}</a></li>`).join('')}</ol>`:''}</li>`).join('')}
+    </ol></nav>`;
+    const close=()=>{d.remove(); document.removeEventListener('keydown',esc_);};
+    const esc_=e=>{if(e.key==='Escape') close();};
+    d.addEventListener('click',e=>{ if(e.target===d||e.target.closest('a')||e.target.id==='toc-close') close(); });
+    document.addEventListener('keydown',esc_);
+    document.body.appendChild(d); d.querySelector('#toc-close').focus();
+  }
+
+  function route(){
+    window.onscroll=null;
+    const h=decodeURIComponent(location.hash.slice(1));
+    if(!h || h==='top'){ home(); return; }
+    if(h==='contents'){ if(!document.getElementById('contents')) home(); const el=document.getElementById('contents'); el && el.scrollIntoView(); return; }
+    const m=h.match(/^([a-z0-9]+)(?:-(\d+))?$/);
+    if(m && META.some(c=>c.id===m[1])){ chapter(m[1], m[2]?h:null); return; }
+    home();
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+
+</body></html>
