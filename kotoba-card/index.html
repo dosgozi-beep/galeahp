@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ことばカード</title>
+<meta name="claude:search" content="地域活動のあとに配る聖書のことばカードを、スマートフォンでも読めるようにまとめたページ。ゴミ拾い、草むしり、子ども食堂、世界平和の祈り、地域活動ごとに、聖書の一節とひとこと、持ち帰りの問いを載せています。毎月の活動予定も確認できます。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF8F2,#1B1A18);--card:light-dark(#FFFFFF,#262421);--ink:light-dark(#2B2A28,#EEE9E0);--sub:light-dark(#6B6660,#B3ACA2);--line:light-dark(#E2DBCF,#3A3632)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans JP',sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.serif{font-family:'Noto Serif JP',serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:48px 0 28px}
+header h1{margin:0;font-size:clamp(32px,8vw,44px);line-height:1.2;font-weight:600}
+header p{margin:14px 0 0;color:var(--sub);font-size:16px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;background:var(--card)}
+nav a:focus-visible{outline:3px solid var(--sub);outline-offset:2px}
+nav svg{width:18px;height:18px}
+</style>
+<header class="wrap">
+<h1 class="serif">ことばカード</h1>
+<p>活動のあとにお渡ししている、聖書のことばです。<br>持ち帰って、ゆっくり読んでみてください。</p>
+</header>
+<nav aria-label="活動"><div class="wrap" id="nav"></div></nav>
+
+<style>
+main{padding:28px 0 8px}
+.card{background:var(--card);border-radius:18px;border-top:10px solid var(--c);padding:28px 24px 24px;margin-bottom:28px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.head{display:flex;align-items:center;gap:10px;color:var(--c)}
+.head h2{margin:0;font-size:19px;letter-spacing:.06em}
+.head svg{width:28px;height:28px;flex:none}
+.lbl{margin:28px 0 8px;font-size:13px;letter-spacing:.2em;color:var(--sub)}
+.verse{margin:0;font-size:clamp(21px,5.2vw,26px);line-height:1.8;font-weight:600;text-wrap:pretty}
+.ref{margin:10px 0 0;text-align:right;font-size:14px;color:var(--sub)}
+.hito{margin:24px 0 0;padding-top:22px;border-top:1px solid var(--line);font-size:17px;line-height:1.85}
+.q{margin-top:24px;border-radius:12px;padding:20px 22px;background:color-mix(in srgb,var(--c) 13%,var(--card))}
+.q b{display:block;font-size:13px;letter-spacing:.12em;color:var(--c)}
+.q p{margin:6px 0 0;font-size:18px;font-weight:500;line-height:1.7}
+:root:not([data-theme=light]) .card{--c:var(--cl)}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .card{--c:var(--cd)}}
+:root[data-theme=light] .card{--c:var(--cd)}
+:root[data-theme=dark] .card{--c:var(--cl)}
+</style>
+<main class="wrap" id="cards"></main>
+
+<style>
+.sched{padding:8px 0 40px}
+.sched h2{margin:0 0 14px;font-size:22px;font-weight:600}
+.row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.row svg{width:24px;height:24px;flex:none}
+.row span{color:var(--sub);width:4.5em;flex:none}
+.note{margin:28px 0 0;font-size:16px;line-height:1.85}
+.foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+</style>
+<section class="wrap sched">
+<h2 class="serif">毎月の活動（土曜日）</h2>
+<div id="sched"></div>
+<p class="note">この活動は教会が開いています。<br>聖書について話してみたい方は、いつでもスタッフに声をかけてください。</p>
+</section>
+
+<script>
+{
+const I={
+trash:'<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>',
+sprout:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 14c0-3-2-5-5-5 0 3 2 5 5 5z"/>',
+candle:'<path d="M12 3c2 3 3 4.5 3 6.5a3 3 0 0 1-6 0C9 7.5 10 6 12 3z"/><path d="M9.5 14h5v7h-5z"/>',
+house:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+bowl:'<path d="M3 11h18a9 8 0 0 1-18 0z"/><path d="M8 7c0-2 2-2 2-4"/><path d="M13 7c0-2 2-2 2-4"/>'};
+const svg=(n,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const C=[
+{id:'gomi',nav:'ゴミ拾い',name:'ゴミ拾い',ic:'trash',cd:'#2F6F6A',cl:'#6FB3AC',
+ v:'「神が造ったすべての物を見られたところ、それは、はなはだ良かった。」',r:'創世記 1章31節',
+ h:'今日きれいにした道も、もともと「良い」ものとして造られました。',q:'あなたが「元どおりにしたい」と思うものは何ですか？'},
+{id:'kusa',nav:'草むしり',name:'草むしり',ic:'sprout',cd:'#4E7A3A',cl:'#8DBE76',
+ v:'「わたしたちは善を行うことに、うみ疲れてはならない。たゆまないでいると、時が来れば刈り取るようになる。」',r:'ガラテヤ人への手紙 6章9節',
+ h:'抜いても生える草のように、良いことも続けることで実ります。',q:'あなたが続けている小さな「良いこと」は何ですか？'},
+{id:'shokudo',nav:'子ども食堂',name:'子ども食堂（ボランティアのみなさんへ）',ic:'bowl',cd:'#A84A36',cl:'#E2927F',
+ v:'「だれでも、このような幼な子のひとりを、わたしの名のゆえに受けいれる者は、わたしを受けいれるのである。」',r:'マルコによる福音書 9章37節',
+ h:'今日つくった一皿、かけたひと声が、子どもたちの「ここにいていい」になります。',q:'子どものころ、あなたを受けとめてくれた大人は誰でしたか？'},
+{id:'inori',nav:'平和の祈り',name:'世界平和の祈り',ic:'candle',cd:'#3B5A8C',cl:'#8EA8D6',
+ v:'「平和をつくり出す人たちは、さいわいである、彼らは神の子と呼ばれるであろう。」',r:'マタイによる福音書 5章9節',
+ h:'平和は待つものではなく、つくり出すもの。今日の祈りもその一歩です。',q:'あなたの身近で、平和をつくれる場所はどこですか？'},
+{id:'chiiki',nav:'地域活動',name:'地域活動',ic:'house',cd:'#9A4E2A',cl:'#D9946B',
+ v:'「愛をもって互に仕えなさい。」',r:'ガラテヤ人への手紙 5章13節',
+ h:'まちのために動くことは、隣の人を大切にすることから始まります。',q:'最近、誰かに助けられたと感じたのはいつですか？'}];
+document.getElementById('nav').innerHTML=C.map(c=>`<a href="#${c.id}">${svg(c.ic,'currentColor')}${c.nav}</a>`).join('');
+document.getElementById('cards').innerHTML=C.map(c=>`<article class="card" id="${c.id}" style="--cd:${c.cd};--cl:${c.cl}">
+<div class="head">${svg(c.ic,'currentColor')}<h2>${c.name}</h2></div>
+<div class="lbl">ことば</div><p class="verse serif">${c.v}</p><p class="ref">${c.r}（口語訳）</p>
+<p class="hito">${c.h}</p>
+<div class="q"><b>持ち帰りの問い</b><p>${c.q}</p></div></article>`).join('');
+const S=[['第1','ゴミ拾い','trash','#2F6F6A'],['第2','草むしり','sprout','#4E7A3A'],['第3','子ども食堂','bowl','#A84A36'],['第4','世界平和の祈り','candle','#3B5A8C']];
+document.getElementById('sched').innerHTML=S.map(s=>`<div class="row">${svg(s[2],s[3])}<span>${s[0]}土曜</span>${s[1]}</div>`).join('');
+}
+</script>
+</body>
+</html>
